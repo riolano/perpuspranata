@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#37b8f2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e4aa0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="480" rx="24" ry="24" fill="#e8f4ff" />
+  <rect x="18" y="18" width="284" height="444" rx="20" fill="url(#grad3)" />
+  <rect x="32" y="40" width="256" height="94" rx="16" fill="#ffffff" opacity="0.96" />
+  <text x="46" y="82" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#083b7c">Sejarah</text>
+  <text x="46" y="106" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#083b7c">Perpustakaan</text>
+  <text x="46" y="130" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#083b7c">Indonesia</text>
+  <path d="M72 220 Q160 150 248 220 L248 320 Q160 260 72 320 Z" fill="#fff" opacity="0.85" />
+  <text x="90" y="248" font-family="Inter, Arial, sans-serif" font-size="14" fill="#1e4aa0">Heritage</text>
+  <text x="46" y="430" font-family="Inter, Arial, sans-serif" font-size="14" fill="#ffffff">Budi Hartono</text>
+</svg>

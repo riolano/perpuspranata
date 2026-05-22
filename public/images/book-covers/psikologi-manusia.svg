@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="grad7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="480" rx="24" ry="24" fill="#f8f7ff" />
+  <rect x="18" y="18" width="284" height="444" rx="20" fill="url(#grad7)" />
+  <rect x="32" y="44" width="256" height="94" rx="16" fill="#ffffff" opacity="0.94" />
+  <text x="46" y="80" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f145e">Psikologi</text>
+  <text x="46" y="104" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f145e">Manusia</text>
+  <circle cx="160" cy="250" r="60" fill="#ffffff" opacity="0.9" />
+  <path d="M160 200 C140 200 130 220 130 240 C130 260 140 280 160 280 C180 280 190 260 190 240 C190 220 180 200 160 200 Z" fill="#8b5cf6" />
+  <path d="M160 280 C150 300 150 320 160 320 C170 320 170 300 160 280 Z" fill="#8b5cf6" />
+  <text x="46" y="430" font-family="Inter, Arial, sans-serif" font-size="14" fill="#ffffff">Dr. Bambang Suharto</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#16a34a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#166534;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="480" rx="24" ry="24" fill="#f0fdf4" />
+  <rect x="18" y="18" width="284" height="444" rx="20" fill="url(#grad5)" />
+  <rect x="32" y="44" width="256" height="94" rx="16" fill="#ffffff" opacity="0.95" />
+  <text x="46" y="82" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#14532d">Design Patterns</text>
+  <text x="46" y="112" font-family="Inter, Arial, sans-serif" font-size="13" fill="#14532d">Gang of Four</text>
+  <circle cx="160" cy="246" r="52" fill="#f8fafc" opacity="0.95" />
+  <text x="122" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#166534">GOF</text>
+  <text x="46" y="430" font-family="Inter, Arial, sans-serif" font-size="14" fill="#ffffff">Addison-Wesley</text>
+</svg>

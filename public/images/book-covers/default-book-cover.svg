@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480" viewBox="0 0 320 480">
+  <defs>
+    <linearGradient id="grad-default" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d9e2ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9fb8ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="480" rx="24" ry="24" fill="#eef2ff" />
+  <rect x="18" y="18" width="284" height="444" rx="20" fill="url(#grad-default)" />
+  <rect x="40" y="52" width="240" height="96" rx="16" fill="#ffffff" opacity="0.94" />
+  <text x="52" y="94" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Koleksi</text>
+  <text x="52" y="120" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Perpustakaan</text>
+  <path d="M84 218 H236 V246 H84 Z" fill="#ffffff" opacity="0.9" />
+  <path d="M84 264 H236 V292 H84 Z" fill="#ffffff" opacity="0.9" />
+  <path d="M84 310 H236 V338 H84 Z" fill="#ffffff" opacity="0.9" />
+  <text x="94" y="382" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">Buku Pilihan</text>
+</svg>
