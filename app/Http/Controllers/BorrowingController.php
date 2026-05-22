@@ -9,7 +9,7 @@ use App\Models\Penalty;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-
+//ini adalah controller untuk meminjam dan mengembalikan buku, serta melihat riwayat peminjaman.
 
 class BorrowingController extends Controller
 {
