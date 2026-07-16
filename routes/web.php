@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\BorrowingController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\PenaltyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\BookManagementController;
@@ -42,6 +43,9 @@ Route::middleware('auth')->group(function () {
     // Penalties
     Route::get('/penalties', [PenaltyController::class, 'index'])->name('penalties');
     Route::post('/penalty/pay/{penalty}', [PenaltyController::class, 'pay'])->name('penalty.pay');
+
+    // Chatbot
+    Route::post('/chatbot/message', [ChatbotController::class, 'message'])->name('chatbot.message');
 });
 
 // Authenticated routes (admin)
@@ -66,6 +70,7 @@ Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('dashboard');
     }
+
     return redirect()->route('login');
 });
 
