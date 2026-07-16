@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Perpustakaan Modern')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -57,6 +58,133 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
             border-radius: 8px;
             transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .chatbot-widget {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            width: 320px;
+            max-width: calc(100% - 3rem);
+            z-index: 1050;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .chatbot-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #1a1f36 0%, #4a5f8f 100%);
+            color: white;
+            padding: 0.95rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h5 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .chatbot-header button {
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .chatbot-body {
+            padding: 1rem;
+            max-height: 360px;
+            overflow-y: auto;
+            background: #f8fbff;
+        }
+
+        .chatbot-message {
+            margin-bottom: 0.85rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chatbot-message.bot {
+            justify-content: flex-start;
+        }
+
+        .chatbot-message.user {
+            justify-content: flex-end;
+        }
+
+        .chatbot-message-content {
+            max-width: 78%;
+            padding: 0.85rem 1rem;
+            border-radius: 18px;
+            line-height: 1.5;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        }
+
+        .chatbot-message.bot .chatbot-message-content {
+            background: #ffffff;
+            color: #1a1f36;
+            border-top-left-radius: 4px;
+        }
+
+        .chatbot-message.user .chatbot-message-content {
+            background: #1a73ff;
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        .chatbot-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            background: white;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            border: 1px solid #d1d9e6;
+            outline: none;
+        }
+
+        .chatbot-send {
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 999px;
+            background: #1a73ff;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chatbot-minimized {
+            display: none;
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 1050;
+        }
+
+        .chatbot-minimized button {
+            border: none;
+            border-radius: 999px;
+            background: #1a73ff;
+            color: white;
+            padding: 0.85rem 1rem;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+            cursor: pointer;
+            font-weight: 600;
         }
 
         .card:hover {
@@ -184,6 +312,11 @@
                             <i class="fas fa-exclamation-circle"></i> Denda
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="event.preventDefault(); toggleChatbot();">
+                            <i class="fas fa-robot"></i> Chatbot
+                        </a>
+                    </li>
                     @if(auth()->user()->isAdmin())
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('admin.books.index') }}">
@@ -207,6 +340,7 @@
     @endauth
 
     <main>
+        @php $errorBag = $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors : new \Illuminate\Support\ViewErrorBag(); @endphp
         <div class="container-fluid">
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -222,10 +356,10 @@
                 </div>
             @endif
 
-            @if($errors->any())
+            @if($errorBag->any())
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     <ul class="mb-0">
-                        @foreach($errors->all() as $error)
+                        @foreach($errorBag->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
@@ -237,11 +371,108 @@
         </div>
     </main>
 
+    @auth
+    <div class="chatbot-widget" id="chatbotWidget">
+        <div class="chatbot-card">
+            <div class="chatbot-header">
+                <h5>Chatbot Perpustakaan</h5>
+                <button type="button" onclick="toggleChatbot()" aria-label="Tutup chatbot">×</button>
+            </div>
+            <div class="chatbot-body" id="chatbotBody">
+                <div class="chatbot-message bot">
+                    <div class="chatbot-message-content">
+                        Halo! Saya bisa bantu tentang katalog, pinjam buku, denda, dan layanan perpustakaan.
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-wrapper">
+                <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Tanya sesuatu..." aria-label="Masukkan pesan chatbot">
+                <button class="chatbot-send" type="button" onclick="sendChatbotMessage()">Kirim</button>
+            </div>
+        </div>
+    </div>
+    <div class="chatbot-minimized" id="chatbotMinimized">
+        <button type="button" onclick="toggleChatbot()">
+            <i class="fas fa-robot"></i> Buka Chatbot
+        </button>
+    </div>
+    @endauth
+
     <footer>
         <p>&copy; 2026 Perpustakaan Modern. Semua hak dilindungi.</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        @auth
+        const chatbotWidget = document.getElementById('chatbotWidget');
+        const chatbotMinimized = document.getElementById('chatbotMinimized');
+        const chatbotBody = document.getElementById('chatbotBody');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotEndpoint = '{{ route('chatbot.message') }}';
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        function toggleChatbot() {
+            const isHidden = chatbotWidget.style.display === 'none' || chatbotWidget.style.display === '' && window.getComputedStyle(chatbotWidget).display === 'none';
+            chatbotWidget.style.display = isHidden ? 'block' : 'none';
+            chatbotMinimized.style.display = isHidden ? 'none' : 'block';
+            if (isHidden) {
+                chatbotInput.focus();
+            }
+        }
+
+        function appendChatbotMessage(message, sender = 'bot') {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = `chatbot-message ${sender}`;
+            const messageContent = document.createElement('div');
+            messageContent.className = 'chatbot-message-content';
+            messageContent.textContent = message;
+            messageWrapper.appendChild(messageContent);
+            chatbotBody.appendChild(messageWrapper);
+            chatbotBody.scrollTop = chatbotBody.scrollHeight;
+            return messageWrapper;
+        }
+
+        function sendChatbotMessage() {
+            const text = chatbotInput.value.trim();
+            if (!text) {
+                return;
+            }
+
+            appendChatbotMessage(text, 'user');
+            chatbotInput.value = '';
+            const loadingBubble = appendChatbotMessage('Sedang memproses...', 'bot');
+
+            fetch(chatbotEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: JSON.stringify({ message: text }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    loadingBubble.querySelector('.chatbot-message-content').textContent = data.message || data.error || 'Maaf, terjadi kesalahan.';
+                })
+                .catch(() => {
+                    loadingBubble.querySelector('.chatbot-message-content').textContent = 'Tidak dapat menghubungi AI. Silakan coba lagi.';
+                });
+        }
+
+        chatbotInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                sendChatbotMessage();
+            }
+        });
+
+        window.addEventListener('load', function() {
+            chatbotWidget.style.display = 'block';
+            chatbotMinimized.style.display = 'none';
+        });
+        @endauth
+    </script>
     @yield('scripts')
 </body>
 </html>

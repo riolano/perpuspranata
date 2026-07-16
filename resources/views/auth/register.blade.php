@@ -142,6 +142,7 @@
     </style>
 </head>
 <body>
+    @php $errorBag = $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors : new \Illuminate\Support\ViewErrorBag(); @endphp
     <div class="register-container">
         <div class="register-card">
             <div class="register-header">
@@ -151,10 +152,10 @@
             </div>
 
             <div class="register-body">
-                @if($errors->any())
+                @if($errorBag->any())
                     <div class="alert alert-danger">
                         <strong>Gagal Mendaftar!</strong><br>
-                        @foreach($errors->all() as $error)
+                        @foreach($errorBag->all() as $error)
                             {{ $error }}<br>
                         @endforeach
                     </div>
@@ -165,31 +166,31 @@
 
                     <div class="form-group">
                         <label for="name" class="form-label">Nama Lengkap</label>
-                        <input type="text" class="form-control @error('name') is-invalid @enderror" 
+                        <input type="text" class="form-control @if($errorBag->has('name')) is-invalid @endif" 
                                id="name" name="name" placeholder="Masukkan nama Anda" 
                                value="{{ old('name') }}" required>
-                        @error('name')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
+                        @if($errorBag->has('name'))
+                            <small class="text-danger">{{ $errorBag->first('name') }}</small>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control @error('email') is-invalid @enderror" 
+                        <input type="email" class="form-control @if($errorBag->has('email')) is-invalid @endif" 
                                id="email" name="email" placeholder="Masukkan email Anda" 
                                value="{{ old('email') }}" required>
-                        @error('email')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
+                        @if($errorBag->has('email'))
+                            <small class="text-danger">{{ $errorBag->first('email') }}</small>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control @error('password') is-invalid @enderror" 
+                        <input type="password" class="form-control @if($errorBag->has('password')) is-invalid @endif" 
                                id="password" name="password" placeholder="Buat password" required>
-                        @error('password')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
+                        @if($errorBag->has('password'))
+                            <small class="text-danger">{{ $errorBag->first('password') }}</small>
+                        @endif
                     </div>
 
                     <div class="form-group">

@@ -104,6 +104,7 @@
     </style>
 </head>
 <body>
+    @php $errorBag = $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors : new \Illuminate\Support\ViewErrorBag(); @endphp
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
@@ -113,10 +114,10 @@
             </div>
 
             <div class="login-body">
-                @if($errors->any())
+                @if($errorBag->any())
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         <strong>Gagal Login!</strong><br>
-                        @foreach($errors->all() as $error)
+                        @foreach($errorBag->all() as $error)
                             {{ $error }}<br>
                         @endforeach
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -129,26 +130,26 @@
                     <div class="form-group">
                         <label for="email" class="form-label">Email</label>
                         <div class="input-icon">
-                            <input type="email" class="form-control @error('email') is-invalid @enderror" 
+                            <input type="email" class="form-control @if($errorBag->has('email')) is-invalid @endif" 
                                    id="email" name="email" placeholder="Masukkan email Anda" 
                                    value="{{ old('email') }}" required autofocus>
                             <i class="fas fa-envelope"></i>
                         </div>
-                        @error('email')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
+                        @if($errorBag->has('email'))
+                            <small class="text-danger">{{ $errorBag->first('email') }}</small>
+                        @endif
                     </div>
 
                     <div class="form-group">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-icon">
-                            <input type="password" class="form-control @error('password') is-invalid @enderror" 
+                            <input type="password" class="form-control @if($errorBag->has('password')) is-invalid @endif" 
                                    id="password" name="password" placeholder="Masukkan password Anda" required>
                             <i class="fas fa-lock"></i>
                         </div>
-                        @error('password')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
+                        @if($errorBag->has('password'))
+                            <small class="text-danger">{{ $errorBag->first('password') }}</small>
+                        @endif
                     </div>
 
                     <div class="form-group">

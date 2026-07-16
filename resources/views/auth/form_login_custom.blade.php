@@ -42,11 +42,12 @@
         </div>
 
         <div class="body">
-            @if($errors->any())
+            @php $errorBag = $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors : new \Illuminate\Support\ViewErrorBag(); @endphp
+            @if($errorBag->any())
                 <div class="alert alert-danger">
                     <strong>Gagal Login!</strong>
                     <ul class="mb-0">
-                        @foreach($errors->all() as $error)
+                        @foreach($errorBag->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
@@ -58,18 +59,18 @@
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required autofocus>
-                    @error('email')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                    <input type="email" name="email" id="email" class="form-control @if($errorBag->has('email')) is-invalid @endif" value="{{ old('email') }}" required autofocus>
+                    @if($errorBag->has('email'))
+                        <div class="invalid-feedback">{{ $errorBag->first('email') }}</div>
+                    @endif
                 </div>
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" name="password" id="password" class="form-control @error('password') is-invalid @enderror" required>
-                    @error('password')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                    <input type="password" name="password" id="password" class="form-control @if($errorBag->has('password')) is-invalid @endif" required>
+                    @if($errorBag->has('password'))
+                        <div class="invalid-feedback">{{ $errorBag->first('password') }}</div>
+                    @endif
                 </div>
 
                 <div class="form-check mb-3">

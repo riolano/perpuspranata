@@ -29,7 +29,11 @@ class AuthController extends Controller
             'account_type.in' => 'Account type tidak valid.',
         ]);
 
-        $credentials = $request->only(['email', 'password']);
+
+        $credentials = [
+            'email' => $request->input('email'),
+            'password' => $request->input('password', ''),
+        ];
 
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
